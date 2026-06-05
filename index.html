@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta de Proyecto — Juani Tomasso</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --bg:          oklch(0.08 0.000 0);
+      --surface:     oklch(0.12 0.008 140);
+      --surface-alt: oklch(0.10 0.005 140);
+      --surface-feat:oklch(0.13 0.012 140);
+      --ink:         oklch(0.93 0.008 75);
+      --ink-mid:     oklch(0.72 0.007 75);
+      --ink-muted:   oklch(0.50 0.007 75);
+      --green:       oklch(0.63 0.095 142);
+      --green-dim:   oklch(0.63 0.095 142 / 0.12);
+      --green-rule:  oklch(0.63 0.095 142 / 0.35);
+      --amber:       oklch(0.76 0.080 68);
+      --rule:        oklch(0.20 0.006 140);
+      --rule-faint:  oklch(0.15 0.004 140);
+      --num-ghost:   oklch(0.14 0.006 140);
+
+      --ff-display: 'Gloock', Georgia, serif;
+      --ff-body:    'Jost', system-ui, sans-serif;
+
+      --pad-x: clamp(1.5rem, 6vw, 5rem);
+      --max-w: 1080px;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    h1, h2, h3 {
+      font-family: var(--ff-display);
+      font-weight: 400;
+      line-height: 1.1;
+      text-wrap: balance;
+      letter-spacing: -0.025em;
+    }
+
+    p { max-width: 66ch; }
+
+    strong { font-weight: 500; }
+
+    /* ─── LAYOUT ─────────────────────────────────────────────── */
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
+
+    /* ─── FIXED HEADER ───────────────────────────────────────── */
+    .bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--rule-faint);
+      background: oklch(0.08 0.000 0 / 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .bar__id {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .bar__date {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    .hero {
+      min-height: 100dvh;
+      padding-top: 3.5rem;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 80% 40%, oklch(0.63 0.095 142 / 0.05), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero__wrap {
+      padding-top: clamp(4rem, 10vh, 7rem);
+      padding-bottom: clamp(4rem, 10vh, 7rem);
+    }
+
+    .hero__from {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+    }
+
+    .hero__from::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .hero__heading {
+      font-size: clamp(3.8rem, 11vw, 6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 0.1em;
+    }
+
+    .hero__name {
+      color: var(--green);
+    }
+
+    .hero__sub {
+      font-family: var(--ff-display);
+      font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+      color: var(--ink-mid);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-top: clamp(0.6rem, 1.5vh, 1rem);
+      max-width: 26ch;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 clamp(2rem, 5vw, 4rem);
+      margin-top: clamp(3rem, 7vh, 5rem);
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero__meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding-bottom: 1.25rem;
+    }
+
+    .hero__meta-key {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .hero__meta-val {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: var(--pad-x);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .scroll-cue__line {
+      width: 1px;
+      height: 2.5rem;
+      background: linear-gradient(to bottom, var(--green), transparent);
+    }
+
+    /* ─── SECTIONS ───────────────────────────────────────────── */
+    .section {
+      position: relative;
+      padding: clamp(5rem, 12vh, 9rem) 0;
+      border-top: 1px solid var(--rule-faint);
+    }
+
+    .section__ghost {
+      position: absolute;
+      top: clamp(3rem, 8vh, 5rem);
+      right: var(--pad-x);
+      font-family: var(--ff-display);
+      font-size: clamp(7rem, 20vw, 15rem);
+      line-height: 1;
+      color: var(--num-ghost);
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: -0.05em;
+      z-index: 0;
+    }
+
+    .section__content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section__title {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      max-width: 22ch;
+      margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+    }
+
+    .section__body {
+      color: var(--ink-mid);
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      line-height: 1.8;
+    }
+
+    .section__body + .section__body {
+      margin-top: 1.25rem;
+    }
+
+    /* ─── CHALLENGE BLOCKQUOTE ───────────────────────────────── */
+    .pull-quote {
+      font-family: var(--ff-display);
+      font-size: clamp(1.25rem, 3vw, 1.9rem);
+      line-height: 1.4;
+      font-style: italic;
+      color: var(--ink);
+      border-left: 2px solid var(--green);
+      padding-left: clamp(1.25rem, 3vw, 2rem);
+      margin: clamp(2rem, 5vh, 3.5rem) 0;
+      max-width: 38ch;
+      letter-spacing: -0.02em;
+    }
+
+    /* ─── PROPOSAL GRID ──────────────────────────────────────── */
+    .proposal-grid {
+      margin-top: clamp(2rem, 5vh, 3rem);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      outline: 1px solid var(--rule);
+    }
+
+    .p-card:nth-child(4) { grid-column: 1 / 2; }
+    .p-card:nth-child(5) { grid-column: 2 / span 2; }
+
+    @media (max-width: 860px) {
+      .proposal-grid { grid-template-columns: repeat(2, 1fr); }
+      .p-card:nth-child(4) { grid-column: auto; }
+      .p-card:nth-child(5) { grid-column: 1 / span 2; }
+    }
+
+    @media (max-width: 560px) {
+      .proposal-grid { grid-template-columns: 1fr; }
+      .p-card:nth-child(5) { grid-column: auto; }
+    }
+
+    .p-card {
+      background: var(--bg);
+      padding: clamp(1.5rem, 3vw, 2rem);
+      transition: background 0.2s ease;
+    }
+
+    .p-card:hover { background: var(--surface-alt); }
+
+    .p-card__num {
+      font-family: var(--ff-display);
+      font-size: 0.8rem;
+      color: var(--green);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.9rem;
+    }
+
+    .p-card__title {
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .p-card__desc {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── LINKEDIN STAT ──────────────────────────────────────── */
+    .stat-row {
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      flex-wrap: wrap;
+      margin-top: clamp(2rem, 5vh, 3rem);
+      padding-top: clamp(1.5rem, 3vh, 2rem);
+      border-top: 1px solid var(--rule-faint);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .stat-item__num {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.04em;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .stat-item__label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      max-width: 22ch;
+      line-height: 1.45;
+    }
+
+    /* ─── DELIVERABLES ───────────────────────────────────────── */
+    .deliverables {
+      margin-top: clamp(2rem, 5vh, 3rem);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .deliverables li {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--rule-faint);
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      line-height: 1.5;
+    }
+
+    .deliverables li::before {
+      content: '→';
+      color: var(--green);
+      flex-shrink: 0;
+      font-size: 0.85rem;
+      margin-top: 0.1em;
+    }
+
+    /* ─── PACKAGES ───────────────────────────────────────────── */
+    .pkg-grid {
+      margin-top: clamp(2rem, 5vh, 3rem);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      align-items: start;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      padding: clamp(1.75rem, 3vw, 2.25rem);
+      border: 1px solid var(--rule);
+      border-right-width: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pkg-card:last-child {
+      border-right-width: 1px;
+    }
+
+    .pkg-card--feat {
+      background: var(--surface-feat);
+      border-color: var(--green);
+      border-right-width: 1px;
+      z-index: 1;
+      /* Slight vertical extension for visual emphasis */
+      margin-top: -1rem;
+      padding-top: calc(clamp(1.75rem, 3vw, 2.25rem) + 1rem);
+      padding-bottom: calc(clamp(1.75rem, 3vw, 2.25rem) + 1rem);
+      margin-bottom: -1rem;
+    }
+
+    .pkg-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.65rem;
+      background: var(--green-dim);
+      color: var(--green);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      align-self: flex-start;
+    }
+
+    .pkg-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .pkg-name {
+      font-family: var(--ff-display);
+      font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .pkg-tagline {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+    }
+
+    .pkg-price {
+      font-family: var(--ff-display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .pkg-price__cur {
+      font-size: 0.44em;
+      color: var(--green);
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+
+    .pkg-timeline {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 0.6rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule-faint);
+    }
+
+    .pkg-includes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .pkg-includes li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      color: var(--ink-mid);
+      line-height: 1.45;
+    }
+
+    .pkg-includes li::before {
+      content: '→';
+      color: var(--green);
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      margin-top: 0.1em;
+      opacity: 0.75;
+    }
+
+    .pkg-includes__carry {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .pkg-note {
+      margin-top: clamp(1.5rem, 3vh, 2rem);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .pkg-grid { grid-template-columns: 1fr; }
+      .pkg-card { border-right-width: 1px; border-bottom-width: 0; }
+      .pkg-card:last-child { border-bottom-width: 1px; }
+      .pkg-card--feat {
+        margin: 0;
+        padding-top: clamp(1.75rem, 3vw, 2.25rem);
+        padding-bottom: clamp(1.75rem, 3vw, 2.25rem);
+      }
+    }
+
+    /* ─── TIMELINE ───────────────────────────────────────────── */
+    .timeline {
+      margin-top: clamp(2rem, 5vh, 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .t-item {
+      flex: 1 1 200px;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      border: 1px solid var(--rule);
+      border-right: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .t-item:last-child { border-right: 1px solid var(--rule); }
+
+    .t-item__accent {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--green);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .t-item:hover .t-item__accent { transform: scaleX(1); }
+
+    .t-item__step {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .t-item__title {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.65rem;
+      font-weight: 400;
+    }
+
+    .t-item__desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .timeline__note {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* ─── BRIEFING ───────────────────────────────────────────── */
+    .questions {
+      margin-top: clamp(2rem, 5vh, 3rem);
+    }
+
+    .q-item {
+      display: grid;
+      grid-template-columns: 4rem 1fr;
+      gap: 0 1.5rem;
+      padding: clamp(1.5rem, 3vh, 2rem) 0;
+      border-bottom: 1px solid var(--rule-faint);
+      align-items: start;
+    }
+
+    .q-item:first-child { border-top: 1px solid var(--rule-faint); }
+
+    .q-num {
+      font-family: var(--ff-display);
+      font-size: 2.8rem;
+      color: var(--num-ghost);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      padding-top: 0.1em;
+      transition: color 0.2s ease;
+    }
+
+    .q-item:hover .q-num { color: var(--green-rule); }
+
+    .q-text {
+      font-family: var(--ff-display);
+      font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      padding-top: 0.2em;
+    }
+
+    .q-note {
+      font-family: var(--ff-body);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+      margin-top: 0.55rem;
+      line-height: 1.6;
+      max-width: 50ch;
+    }
+
+    /* ─── CTA SECTION ────────────────────────────────────────── */
+    .cta-wrap {
+      padding: clamp(5rem, 14vh, 10rem) 0 clamp(4rem, 10vh, 7rem);
+      text-align: center;
+      position: relative;
+    }
+
+    .cta-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: clamp(3rem, 8vh, 5rem);
+      background: linear-gradient(to bottom, var(--rule-faint), var(--green-rule));
+    }
+
+    .cta__label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta__title {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      max-width: 22ch;
+      margin: 0 auto clamp(1rem, 2.5vh, 1.5rem);
+    }
+
+    .cta__sub {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 42ch;
+      margin: 0 auto clamp(2rem, 5vh, 3rem);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2rem;
+      background: var(--green);
+      color: oklch(0.08 0.000 0);
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: oklch(0.68 0.100 142);
+      transform: translateY(-2px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn__arr {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover .btn__arr { transform: translateX(5px); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    .foot {
+      border-top: 1px solid var(--rule-faint);
+      padding: 2rem 0;
+    }
+
+    .foot__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .foot__copy {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .foot__validity {
+      font-size: 0.78rem;
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .section__ghost { display: none; }
+
+      .q-item {
+        grid-template-columns: 2.5rem 1fr;
+        gap: 0 0.75rem;
+      }
+
+      .q-num { font-size: 1.8rem; }
+
+      .t-item {
+        flex: 1 1 100%;
+        border-right: 1px solid var(--rule);
+        border-bottom: none;
+      }
+
+      .t-item:last-child {
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BAR -->
+  <header class="bar">
+    <div class="wrap bar__inner">
+      <span class="bar__id">Propuesta de Proyecto</span>
+      <span class="bar__date">5 de junio de 2026</span>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="wrap hero__wrap">
+      <p class="hero__from">Para Juani Tomasso · Presencia digital y captación B2B</p>
+
+      <h1 class="hero__heading">
+        Hola,<br>
+        <span class="hero__name">Juani.</span>
+      </h1>
+
+      <p class="hero__sub">Esta es tu propuesta de proyecto.</p>
+
+      <div class="hero__meta">
+        <div class="hero__meta-item">
+          <span class="hero__meta-key">Fecha</span>
+          <span class="hero__meta-val">5 de junio de 2026</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-key">Tipo de proyecto</span>
+          <span class="hero__meta-val">Landing page + estrategia digital</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-key">Inversión desde</span>
+          <span class="hero__meta-val">€ 1.200</span>
+        </div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-key">Plazo estimado</span>
+          <span class="hero__meta-val">2 a 6 semanas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <div class="scroll-cue__line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       01 — EL PUNTO DE PARTIDA
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="desafio">
+    <div class="section__ghost" aria-hidden="true">1</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">Hoy no existís en internet. Tus mejores clientes te buscan ahí.</h2>
+
+        <p class="section__body">
+          Antes de aceptar una reunión, antes de responder un mensaje, antes de firmar cualquier cosa: tus prospectos googolean tu nombre. Lo hacen siempre. Si no encuentran nada, no es un problema de percepción, es una señal de riesgo. Para una empresa que está evaluando contratar consultoría, la ausencia digital genera fricción donde debería haber confianza.
+        </p>
+
+        <blockquote class="pull-quote">
+          "Una buena recomendación abre la puerta. Tu presencia online decide si el prospecto la cruza."
+        </blockquote>
+
+        <p class="section__body">
+          Para una consultoría B2B enfocada en empresas y agencias medianas, con servicios de administración, planificación estratégica, auditoría y gestión operacional, la primera impresión ya no ocurre en una reunión. Ocurre en una pantalla, a las 11 de la noche, cuando alguien está evaluando si vale la pena escribirte. Esa pantalla tiene que trabajar para vos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       02 — LA PROPUESTA
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="propuesta">
+    <div class="section__ghost" aria-hidden="true">2</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">Una landing de conversión para tu consultoría.</h2>
+
+        <p class="section__body" style="margin-bottom: clamp(1.5rem, 4vh, 2.5rem)">
+          Voy a diseñar y desarrollar una landing page pensada desde el primer elemento para que quien llegue entienda qué ofrecés, confíe en cómo trabajás, y tenga un camino claro para agendarse con vos. Estas son las secciones que va a tener:
+        </p>
+
+        <div class="proposal-grid">
+          <div class="p-card">
+            <p class="p-card__num">01</p>
+            <h3 class="p-card__title">Hero con propuesta de valor</h3>
+            <p class="p-card__desc">Título claro, una frase que resume exactamente qué hacés y para quién, y un CTA directo hacia el agendamiento. Sin rodeos.</p>
+          </div>
+          <div class="p-card">
+            <p class="p-card__num">02</p>
+            <h3 class="p-card__title">Bloque de servicios</h3>
+            <p class="p-card__desc">Qué ofrecés, cómo ayudás, y qué problema concreto resuelve cada servicio. No una lista: una explicación con contexto.</p>
+          </div>
+          <div class="p-card">
+            <p class="p-card__num">03</p>
+            <h3 class="p-card__title">Metodología de trabajo</h3>
+            <p class="p-card__desc">Cómo es el proceso de trabajar con vos, paso a paso. Genera confianza y reduce la fricción antes del primer contacto.</p>
+          </div>
+          <div class="p-card">
+            <p class="p-card__num">04</p>
+            <h3 class="p-card__title">Prueba social y resultados</h3>
+            <p class="p-card__desc">Testimonios de clientes o resultados concretos. El bloque que más impacto tiene en la decisión de contactar.</p>
+          </div>
+          <div class="p-card">
+            <p class="p-card__num">05</p>
+            <h3 class="p-card__title">CTA final con Calendly</h3>
+            <p class="p-card__desc">Un cierre sólido con el widget de agendamiento integrado. Sin formularios ni esperas: directo a tu calendario.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       03 — POR QUÉ LINKEDIN
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="linkedin">
+    <div class="section__ghost" aria-hidden="true">3</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">LinkedIn es donde tus clientes toman la decisión real.</h2>
+
+        <p class="section__body">
+          Para un consultor B2B, LinkedIn no es una red social: es el entorno donde tus prospectos verifican si sos quien dicen que sos. Antes de responder un correo, antes de aparecer en una reunión, el decision-maker que te consideró contratar buscó tu nombre ahí. Lo que encontró, o no encontró, ya influyó en su decisión.
+        </p>
+
+        <p class="section__body">
+          La diferencia entre un perfil activo y uno vacío no es estética. Es comercial. Un perfil trabajado con contenido consistente genera autoridad pasiva: el prospecto llega a la llamada sabiendo quién sos, qué pensás, y por qué sos la opción correcta. Eso reduce el ciclo de venta y mejora la calidad de los leads.
+        </p>
+
+        <p class="section__body">
+          Una landing bien hecha atrae y convence. LinkedIn trae el tráfico calificado que la landing necesita para convertir. Los dos se amplifican mutuamente. Sin uno, el otro trabaja a la mitad de su potencial.
+        </p>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-item__num">80%</span>
+            <span class="stat-item__label">de los leads B2B en redes sociales se generan en LinkedIn</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">4×</span>
+            <span class="stat-item__label">más likely que un visitante de LinkedIn convierta frente a otras fuentes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-item__num">65%</span>
+            <span class="stat-item__label">de los B2B marketers dicen que LinkedIn es su canal de mayor ROI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       04 — LO QUE INCLUYE
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="entregables">
+    <div class="section__ghost" aria-hidden="true">4</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">Todo lo que necesitás para salir al aire.</h2>
+
+        <ul class="deliverables">
+          <li>Diseño y desarrollo completo de la landing</li>
+          <li>Copywriting de estructura y jerarquía de contenido</li>
+          <li>Diseño responsive para mobile, tablet y desktop</li>
+          <li>Integración del widget de Calendly o Cal.com</li>
+          <li>Formulario de contacto de respaldo</li>
+          <li>Una ronda de revisiones incorporada al proceso</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       05 — INVERSIÓN
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="inversion">
+    <div class="section__ghost" aria-hidden="true">5</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">Tres alcances. Un solo precio cerrado cada uno.</h2>
+
+        <p class="section__body" style="margin-bottom: clamp(1.5rem, 4vh, 2.5rem)">
+          Elegís el alcance que tiene sentido para este momento. Podés arrancar con la base y escalar después, o ir directo al ecosistema completo si el timing lo permite.
+        </p>
+
+        <div class="pkg-grid">
+
+          <!-- PAQUETE 01 -->
+          <div class="pkg-card">
+            <p class="pkg-label">Paquete 01</p>
+            <h3 class="pkg-name">Landing</h3>
+            <p class="pkg-tagline">La base para existir online con criterio.</p>
+
+            <div class="pkg-price"><span class="pkg-price__cur">€</span>1.200</div>
+            <p class="pkg-timeline">Plazo: 2 semanas</p>
+
+            <ul class="pkg-includes">
+              <li>Diseño y desarrollo de la landing page</li>
+              <li>Copywriting de estructura</li>
+              <li>Integración Calendly o Cal.com</li>
+              <li>Diseño responsive (mobile, tablet, desktop)</li>
+              <li>SEO básico on-page</li>
+              <li>Una ronda de revisiones</li>
+            </ul>
+          </div>
+
+          <!-- PAQUETE 02 — RECOMENDADO -->
+          <div class="pkg-card pkg-card--feat">
+            <span class="pkg-badge">Recomendado</span>
+            <p class="pkg-label">Paquete 02</p>
+            <h3 class="pkg-name">Landing + Estrategia digital</h3>
+            <p class="pkg-tagline">La página más el sistema para atraer clientes.</p>
+
+            <div class="pkg-price"><span class="pkg-price__cur">€</span>2.800</div>
+            <p class="pkg-timeline">Plazo: 3 a 4 semanas</p>
+
+            <ul class="pkg-includes">
+              <li class="pkg-includes__carry">Todo lo del Paquete 01, más:</li>
+              <li>Investigación de nicho y buyer persona</li>
+              <li>Estrategia de posicionamiento en LinkedIn (perfil + guía de contenido)</li>
+              <li>Diseño de embudo de captación (secuencia de contacto y lead magnet)</li>
+              <li>Configuración de flujo en Make (o Zapier/n8n) para captura de leads</li>
+              <li>Sesión estratégica de 60 min para alinear mensajes clave</li>
+            </ul>
+          </div>
+
+          <!-- PAQUETE 03 -->
+          <div class="pkg-card">
+            <p class="pkg-label">Paquete 03</p>
+            <h3 class="pkg-name">Ecosistema completo</h3>
+            <p class="pkg-tagline">Presencia, captación y sistema funcionando desde el día uno.</p>
+
+            <div class="pkg-price"><span class="pkg-price__cur">€</span>4.200</div>
+            <p class="pkg-timeline">Plazo: 5 a 6 semanas</p>
+
+            <ul class="pkg-includes">
+              <li class="pkg-includes__carry">Todo lo del Paquete 02, más:</li>
+              <li>Campaña inicial de LinkedIn Ads (setup, creatividades y segmentación)</li>
+              <li>Secuencia de email marketing de bienvenida y nurture (5 emails)</li>
+              <li>Dashboard básico de métricas para seguimiento mensual</li>
+              <li>Soporte técnico por 30 días post-entrega</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <p class="pkg-note">
+          Todos los precios son cerrados. Sin costo por hora, sin extras de último momento.
+          &nbsp;·&nbsp; 50% al iniciar &nbsp;·&nbsp; 50% al entregar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       06 — TIEMPOS
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="tiempos">
+    <div class="section__ghost" aria-hidden="true">6</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">El proceso es el mismo en los tres paquetes.</h2>
+
+        <div class="timeline">
+          <div class="t-item">
+            <p class="t-item__step">Fase 1</p>
+            <h3 class="t-item__title">Briefing y diseño</h3>
+            <p class="t-item__desc">Completás el briefing. Arranco con la arquitectura de contenido y las pantallas en Figma para tu aprobación.</p>
+            <div class="t-item__accent"></div>
+          </div>
+          <div class="t-item">
+            <p class="t-item__step">Fase 2</p>
+            <h3 class="t-item__title">Desarrollo e integración</h3>
+            <p class="t-item__desc">Con el diseño aprobado, construyo la página e integro Calendly, automatizaciones y los módulos del paquete elegido.</p>
+            <div class="t-item__accent"></div>
+          </div>
+          <div class="t-item">
+            <p class="t-item__step">Fase 3</p>
+            <h3 class="t-item__title">Revisión y entrega</h3>
+            <p class="t-item__desc">Ronda de feedback, ajustes finales y entrega del código listo para publicar. En Paquetes 02 y 03, incluye sesión de traspaso.</p>
+            <div class="t-item__accent"></div>
+          </div>
+        </div>
+
+        <p class="timeline__note">Los plazos corren desde la aprobación y entrega del briefing: P01 — 2 semanas &nbsp;·&nbsp; P02 — 3 a 4 semanas &nbsp;·&nbsp; P03 — 5 a 6 semanas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       07 — BRIEFING RÁPIDO
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="briefing">
+    <div class="section__ghost" aria-hidden="true">7</div>
+    <div class="wrap">
+      <div class="section__content">
+        <h2 class="section__title">Cinco preguntas para arrancar.</h2>
+
+        <p class="section__body" style="margin-bottom: clamp(1.5rem, 4vh, 2.5rem)">
+          Si la propuesta te cierra, esto es suficiente para empezar. Sin formularios ni plantillas. Solo lo que necesito para hacer el trabajo bien.
+        </p>
+
+        <div class="questions">
+          <div class="q-item">
+            <span class="q-num">1</span>
+            <div>
+              <p class="q-text">¿Quién es tu cliente ideal?</p>
+              <p class="q-note">Industria, tamaño de empresa, rol de quien toma la decisión. No hace falta que sea exacto, solo que capture a la persona con quien más querés trabajar.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="q-num">2</span>
+            <div>
+              <p class="q-text">¿Qué servicio querés que sea el foco de la página?</p>
+              <p class="q-note">Si trabajás en administración, planificación, auditoría y operaciones, alguno tiene más tracción o es donde más querés crecer. ¿Cuál priorizarías?</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="q-num">3</span>
+            <div>
+              <p class="q-text">¿Tenés Calendly o Cal.com activo?</p>
+              <p class="q-note">Si ya lo usás, lo integro directo. Si todavía no, te ayudo a configurarlo durante el proyecto. Ninguna opción frena el arranque.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="q-num">4</span>
+            <div>
+              <p class="q-text">¿Hay alguna página o estilo que admires?</p>
+              <p class="q-note">Puede ser un competidor, una consultora que te parece que lo hace bien, o cualquier sitio que te guste cómo se ve. Las referencias concretas ayudan mucho más que los adjetivos.</p>
+            </div>
+          </div>
+          <div class="q-item">
+            <span class="q-num">5</span>
+            <div>
+              <p class="q-text">¿Tenés presencia activa en LinkedIn, o también lo construimos desde cero?</p>
+              <p class="q-note">No es excluyente ni condiciona ningún paquete. Si ya tenés un perfil armado, arrancamos con lo que hay. Si empezás de cero, está contemplado en el alcance del Paquete 02 y 03. Solo necesito saber el punto de partida.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CTA FINAL
+  ═══════════════════════════════════════════════════════ -->
+  <section class="section" id="contacto" style="border-top: 1px solid var(--rule-faint)">
+    <div class="wrap">
+      <div class="cta-wrap">
+        <p class="cta__label">Siguiente paso</p>
+        <h2 class="cta__title">Si te cierra, el siguiente paso es un mensaje.</h2>
+        <p class="cta__sub">Mandá un mensaje directo. En menos de 24 horas coordinamos los detalles y elegimos el paquete correcto para arrancar.</p>
+        <a href="https://wa.me/34666453190?text=Hola%2C%20vi%20tu%20propuesta%20y%20me%20interesa%20arrancar.%20%C2%BFCu%C3%A1ndo%20podemos%20hablar%3F" class="btn" target="_blank" rel="noopener noreferrer">
+          Responder por WhatsApp
+          <span class="btn__arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <p class="foot__copy">Propuesta preparada el 5 de junio de 2026 exclusivamente para Juani Tomasso.</p>
+      <span class="foot__validity">Válida por 30 días.</span>
+    </div>
+  </footer>
+
+  <!-- ─── GSAP ──────────────────────────────────────────────── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      /* ── Hero entrance ── */
+      const hero = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      hero
+        .from('.hero__from',    { y: 18, opacity: 0, duration: 0.7, delay: 0.15 })
+        .from('.hero__heading', { y: 45, opacity: 0, duration: 1.0 }, '-=0.45')
+        .from('.hero__sub',     { y: 28, opacity: 0, duration: 0.75 }, '-=0.6')
+        .from('.hero__meta',    { y: 18, opacity: 0, duration: 0.6 }, '-=0.45')
+        .from('.scroll-cue',    { opacity: 0, duration: 0.5 }, '-=0.2');
+
+      /* ── Scroll-line pulse ── */
+      gsap.to('.scroll-cue__line', {
+        scaleY: 0.4,
+        transformOrigin: 'top center',
+        duration: 1.2,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.2
+      });
+
+      /* ── Section content reveals ── */
+      document.querySelectorAll('.section__content').forEach(function (el) {
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out'
+        });
+      });
+
+      /* ── Ghost numbers parallax ── */
+      document.querySelectorAll('.section__ghost').forEach(function (el) {
+        gsap.to(el, {
+          scrollTrigger: {
+            trigger: el.parentElement,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 2
+          },
+          y: -80,
+          ease: 'none'
+        });
+      });
+
+      /* ── Proposal cards stagger ── */
+      gsap.from('.p-card', {
+        scrollTrigger: { trigger: '.proposal-grid', start: 'top 78%', once: true },
+        y: 28,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.09,
+        ease: 'power2.out'
+      });
+
+      /* ── LinkedIn stats ── */
+      gsap.from('.stat-item', {
+        scrollTrigger: { trigger: '.stat-row', start: 'top 82%', once: true },
+        y: 20,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.12,
+        ease: 'power2.out'
+      });
+
+      /* ── Deliverables list ── */
+      gsap.from('.deliverables li', {
+        scrollTrigger: { trigger: '.deliverables', start: 'top 82%', once: true },
+        x: -18,
+        opacity: 0,
+        duration: 0.45,
+        stagger: 0.07,
+        ease: 'power2.out'
+      });
+
+      /* ── Package cards stagger ── */
+      gsap.from('.pkg-card', {
+        scrollTrigger: { trigger: '.pkg-grid', start: 'top 78%', once: true },
+        y: 32,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: 'power2.out'
+      });
+
+      /* ── Timeline items ── */
+      gsap.from('.t-item', {
+        scrollTrigger: { trigger: '.timeline', start: 'top 80%', once: true },
+        y: 24,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.14,
+        ease: 'power2.out'
+      });
+
+      /* ── Briefing questions ── */
+      gsap.from('.q-item', {
+        scrollTrigger: { trigger: '.questions', start: 'top 82%', once: true },
+        y: 18,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'power2.out'
+      });
+
+      /* ── CTA ── */
+      gsap.from(['.cta__label', '.cta__title', '.cta__sub', '.btn'], {
+        scrollTrigger: { trigger: '.cta-wrap', start: 'top 78%', once: true },
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: 'power3.out'
+      });
+    })();
+  </script>
+
+</body>
+</html>
